@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: evidence-gate-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health/ready
+    envVars:
+      - key: EVIDENCE_GATE_ENVIRONMENT
+        value: production
+      - key: EVIDENCE_GATE_LLM_PROVIDER
+        value: demo
+      - key: EVIDENCE_GATE_PUBLIC_DEMO_MODE
+        value: "true"
+      - key: EVIDENCE_GATE_RATE_LIMIT_PER_MIN
+        value: "30"

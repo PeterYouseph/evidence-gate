@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Quality, Security, Tests & 64-Case Eval Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install backend & dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff format & lint
+        run: |
+          ruff format --check src tests ../evals/run_evals.py
+          ruff check src tests ../evals/run_evals.py
+
+      - name: Mypy strict static typing
+        run: mypy --strict src
+
+      - name: Bandit SAST security scan
+        run: bandit -r src -q
+
+      - name: Pytest with >= 85% coverage gate
+        run: pytest -v --cov=src --cov-fail-under=85
+
+      - name: 64-Case AI Eval Regression Gate (Faithfulness >= 0.92, Abstention >= 0.95)
+        run: python ../evals/run_evals.py --mode demo --min-faithfulness 0.92 --min-abstention 0.95
+
+  frontend:
+    name: Frontend Lint, Typecheck, Build & Vitest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck & Production Build
+        run: npm run build
+
+      - name: Vitest Component Tests
+        run: npm run test
+
+  terraform:
+    name: Terraform Format & Validate ($0 IaC Blueprint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform fmt check
+        run: terraform -chdir=infra fmt -check
+
+      - name: Terraform init (backend=false) & validate
+        run: |
+          terraform -chdir=infra init -backend=false
+          terraform -chdir=infra validate
