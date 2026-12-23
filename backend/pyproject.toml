@@ -6,9 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "evidence-gate"
 version = "1.0.0"
 description = "Medical Device & AI Regulatory Compliance Copilot — Hybrid RAG, Deterministic Citation Verifier, Guardrails, MCP Server & HITL Eval Loop."
-readme = "../README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "José Pedro Cândido Lopes Peres", email = "peteryouseph@gmail.com" }]
 dependencies = [
     "fastapi>=0.115,<1.0",
