@@ -74,6 +74,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 headers={"Retry-After": str(retry)},
             )
 
+    @app.get("/", tags=["Health"])
+    def root() -> dict[str, Any]:
+        return {
+            "service": "evidence-gate",
+            "version": __version__,
+            "status": "ok",
+            "public_demo_mode": cfg.public_demo_mode,
+            "ui_url": "https://evidence-gate-psi.vercel.app/",
+            "docs": "/docs",
+            "redoc": "/redoc",
+            "health": "/health/ready",
+        }
+
     @app.get("/health/live", tags=["Health"])
     def health_live() -> dict[str, Any]:
         return {"status": "alive", "service": "evidence-gate", "version": __version__}

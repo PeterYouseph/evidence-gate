@@ -27,6 +27,11 @@ def _make_settings(tmp_path: Path, *, public_demo: bool = False, rpm: int = 60) 
 def test_fastapi_endpoints_security_headers_and_hitl_workflow(tmp_path: Path):
     client = TestClient(create_app(_make_settings(tmp_path)))
 
+    root = client.get("/")
+    assert root.status_code == 200
+    assert root.json()["service"] == "evidence-gate"
+    assert root.json()["docs"] == "/docs"
+
     live = client.get("/health/live")
     assert live.status_code == 200
     assert live.headers["x-content-type-options"] == "nosniff"

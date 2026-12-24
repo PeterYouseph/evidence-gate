@@ -1,6 +1,8 @@
 # 🛡️ EvidenceGate — Medical Device & AI Regulatory Compliance Copilot
 
 [![CI](https://github.com/PeterYouseph/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/PeterYouseph/evidence-gate/actions/workflows/ci.yml)
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-000000?logo=vercel&logoColor=white)](https://evidence-gate-psi.vercel.app/)
+[![Live API](https://img.shields.io/badge/Live%20API%20Docs-Render%20Free-22c55e?logo=render&logoColor=white)](https://evidence-gate-api.onrender.com/docs)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-React%2018-3178C6?logo=typescript&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-JSON--RPC%202.0-8A2BE2)
@@ -8,6 +10,12 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 **EvidenceGate** is an **AI Forward Deployed Engineering & Full-Stack SWE flagship** for regulated HealthTech and MedTech compliance teams. Grounded exclusively on **100% clean-room public regulatory corpora** (**FDA 510(k) / SaMD / PCCP / Section 524B**, **EU MDR 2017/745 & EU AI Act 2024/1689**, and **NIST AI RMF 1.0 / AI 600-1**), it enforces a **zero-unsupported-claims** policy with deterministic citation verification, automatic abstention, pre-retrieval PII/prompt-injection guardrails, a **Human-in-the-Loop (HITL) gap-to-eval feedback loop**, and an **MCP JSON-RPC 2.0 server** — running locally and in CI at **`$0/month`**.
+
+---
+
+**Live Public Demo (`$0/month`):**
+- **Web App (Vercel):** [evidence-gate-psi.vercel.app](https://evidence-gate-psi.vercel.app/)
+- **FastAPI Swagger UI (Render Free):** [evidence-gate-api.onrender.com/docs](https://evidence-gate-api.onrender.com/docs) *(Render Hobby spins down after 15 min idle — first API query may take ~30s to wake)*
 
 ---
 
