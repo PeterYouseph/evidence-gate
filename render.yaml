@@ -13,3 +13,5 @@ services:
         value: "true"
       - key: EVIDENCE_GATE_RATE_LIMIT_PER_MIN
         value: "30"
+      - key: EVIDENCE_GATE_CORS_ORIGIN_REGEX
+        value: "^https://([a-z0-9-]+\\.)?(vercel\\.app|pages\\.dev)$"

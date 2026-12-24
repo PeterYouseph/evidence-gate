@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     public_demo_mode: bool = False
     rate_limit_per_min: int = 60
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origin_regex: str | None = None
     otel_exporter: Literal["memory", "console", "otlp"] = "memory"
 
     @property

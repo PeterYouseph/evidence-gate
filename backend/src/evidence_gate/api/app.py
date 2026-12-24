@@ -54,10 +54,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.add_middleware(SecurityHeadersMiddleware)
-    if cfg.cors_origin_list:
+    if cfg.cors_origin_list or cfg.cors_origin_regex:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=cfg.cors_origin_list,
+            allow_origin_regex=cfg.cors_origin_regex,
             allow_methods=["GET", "POST"],
             allow_headers=["Content-Type"],
         )
